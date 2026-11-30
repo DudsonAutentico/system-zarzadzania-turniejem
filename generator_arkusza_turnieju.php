@@ -708,8 +708,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         border: 0 !important;
         box-shadow: none !important;
         padding: 0 !important;
-        transform: scale(var(--print-scale, 1));
-        transform-origin: top center;
+        zoom: var(--print-scale, 1);
+        transform: none !important;
       }
 
       .group-cell {
@@ -1067,14 +1067,22 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
       function updatePrintScale() {
         if (!sheetCardEl) return;
-        const maxPrintableHeightPx = 700;
-        const currentHeight = sheetCardEl.scrollHeight || sheetCardEl.getBoundingClientRect().height || 0;
-        if (currentHeight > maxPrintableHeightPx && currentHeight > 0) {
-          const computedScale = Math.max(0.55, Math.min(1, maxPrintableHeightPx / currentHeight));
-          document.documentElement.style.setProperty('--print-scale', computedScale.toFixed(3));
-        } else {
-          document.documentElement.style.setProperty('--print-scale', '1');
-        }
+
+        const pxPerMm = 96 / 25.4;
+        const availW = (297 - 16) * pxPerMm;
+        const availH = (210 - 16) * pxPerMm;
+
+        sheetCardEl.style.setProperty('--print-scale', '1');
+        void sheetCardEl.offsetHeight;
+
+        const naturalW = sheetCardEl.scrollWidth || 1;
+        const naturalH = sheetCardEl.scrollHeight || 1;
+
+        let scale = Math.min(availW / naturalW, availH / naturalH, 1);
+        if (!isFinite(scale) || scale <= 0) scale = 1;
+        scale = Math.max(0.3, scale);
+
+        document.documentElement.style.setProperty('--print-scale', scale.toFixed(3));
       }
 
       function escapeHtml(text) {
