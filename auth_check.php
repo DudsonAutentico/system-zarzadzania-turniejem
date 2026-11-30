@@ -11,25 +11,45 @@ $ma_sesje_admin = isset($_SESSION['zalogowany_admin']) && trim((string)$_SESSION
 $ma_sesje_sedzia = isset($_SESSION['zalogowany_sedzia']) && trim((string)$_SESSION['zalogowany_sedzia']) !== '';
 $biezacy_plik = basename((string)($_SERVER['PHP_SELF'] ?? ''));
 
-// Sędzia bez sesji admina ma dostęp wyłącznie do drabinka.php
-if ($ma_sesje_sedzia && !$ma_sesje_admin && $biezacy_plik !== 'drabinka.php') {
+$czy_glowny_admin = false;
+if ($ma_sesje_admin) {
+    $login_admina = trim((string)$_SESSION['zalogowany_admin']);
+    if (isset($pdo) && $pdo instanceof PDO) {
+        $stmt = $pdo->prepare("SELECT id FROM administratorzy WHERE login = ? LIMIT 1");
+        $stmt->execute([$login_admina]);
+        $admin_id = $stmt->fetchColumn();
+        $czy_glowny_admin = ($admin_id !== false && (int)$admin_id === 1);
+    } elseif (isset($link) && $link instanceof mysqli) {
+        $stmt = $link->prepare("SELECT id FROM administratorzy WHERE login = ? LIMIT 1");
+        if ($stmt) {
+            $stmt->bind_param('s', $login_admina);
+            $stmt->execute();
+            $stmt->bind_result($admin_id);
+            if ($stmt->fetch()) {
+                $czy_glowny_admin = ((int)$admin_id === 1);
+            }
+            $stmt->close();
+        }
+    }
+}
+
+// Sędzia bez sesji admina nie ma dostępu do widoków administracyjnych
+if ($ma_sesje_sedzia && !$ma_sesje_admin && $biezacy_plik === 'admin.php') {
     if (!empty($json_auth)) {
         http_response_code(403);
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode([
             'ok' => false,
-            'error' => 'Dostęp wyłącznie do panelu sędziego w drabinka.php'
+            'error' => 'Brak uprawnień administratora'
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }
 
-    header("Location: drabinka.php");
+    header("Location: gry.php");
     exit;
 }
 
-$czy_autoryzowany = !empty($json_auth)
-    ? ($ma_sesje_admin || $ma_sesje_sedzia)
-    : ($ma_sesje_admin || ($ma_sesje_sedzia && $biezacy_plik === 'drabinka.php'));
+$czy_autoryzowany = $ma_sesje_admin || $ma_sesje_sedzia;
 
 if (!$czy_autoryzowany) {
     if (!empty($json_auth)) {
