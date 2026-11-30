@@ -215,6 +215,10 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       padding: 0;
     }
 
+    :root {
+      --print-scale: 1;
+    }
+
     body {
       padding: 20px;
     }
@@ -318,11 +322,15 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       gap: 10px;
       align-items: start;
       background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .solo-sheet {
       width: 100%;
       background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .group-table {
@@ -388,6 +396,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       grid-template-rows: auto 12px auto;
       align-items: center;
       background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .top4-box {
@@ -469,6 +479,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       flex-direction: column;
       align-items: center;
       background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .top8-row-4 {
@@ -642,6 +654,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       main {
         display: flex !important;
         justify-content: center !important;
+        align-items: flex-start !important;
         background: #ffffff !important;
         border: 0 !important;
         box-shadow: none !important;
@@ -655,6 +668,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         border: 0 !important;
         box-shadow: none !important;
         padding: 0 !important;
+        transform: scale(var(--print-scale, 1));
+        transform-origin: top center;
       }
 
       .group-cell {
@@ -677,6 +692,60 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
       .top8-box {
         height: 62px;
+      }
+
+      .sheet-card.compact-mid .sheet-meta {
+        margin-bottom: 6px;
+      }
+
+      .sheet-card.compact-mid .group-cell {
+        height: 17px;
+        font-size: 0.68rem;
+        padding: 1px 5px;
+      }
+
+      .sheet-card.compact-mid .stage-divider {
+        margin: 6px 0;
+      }
+
+      .sheet-card.compact-mid .top4-box,
+      .sheet-card.compact-mid .top8-box {
+        height: 56px;
+      }
+
+      .sheet-card.compact-mid .top4-bracket-arm-left,
+      .sheet-card.compact-mid .top4-bracket-arm-right {
+        height: 70px;
+      }
+
+      .sheet-card.compact-high .sheet-title {
+        font-size: 1.15rem;
+        margin-bottom: 2px;
+      }
+
+      .sheet-card.compact-high .sheet-meta {
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+      }
+
+      .sheet-card.compact-high .group-cell {
+        height: 14px;
+        font-size: 0.64rem;
+        padding: 1px 4px;
+      }
+
+      .sheet-card.compact-high .stage-divider {
+        margin: 5px 0;
+      }
+
+      .sheet-card.compact-high .top4-box,
+      .sheet-card.compact-high .top8-box {
+        height: 48px;
+      }
+
+      .sheet-card.compact-high .top4-bracket-arm-left,
+      .sheet-card.compact-high .top4-bracket-arm-right {
+        height: 60px;
       }
     }
   </style>
@@ -715,11 +784,11 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     </div>
 
     <button type="button" id="btn-refresh" class="btn">Odśwież z bazy</button>
-    <button type="button" class="btn" onclick="window.print()">Drukuj arkusz</button>
+    <button type="button" id="btn-print" class="btn">Drukuj arkusz</button>
   </form>
 
   <main>
-    <article class="sheet-card">
+    <article id="sheet-card" class="sheet-card">
       <h1 id="sheet-title" class="sheet-title"><?php echo htmlspecialchars($dane['nazwa_gry'], ENT_QUOTES, 'UTF-8'); ?></h1>
       <div class="sheet-meta">
         <div><span id="sheet-count-label"><?php echo htmlspecialchars($dane['etykieta_liczby'], ENT_QUOTES, 'UTF-8'); ?></span>: <span id="sheet-n"><?php echo $dane['n']; ?></span></div>
@@ -868,6 +937,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     (function () {
       const selectEl = document.getElementById('gra_id');
       const refreshBtn = document.getElementById('btn-refresh');
+      const printBtn = document.getElementById('btn-print');
+      const sheetCardEl = document.getElementById('sheet-card');
       const titleEl = document.getElementById('sheet-title');
       const countLabelEl = document.getElementById('sheet-count-label');
       const nEl = document.getElementById('sheet-n');
@@ -880,6 +951,30 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       const POLL_INTERVAL_MS = 5000;
       let lastSignature = '';
       let isFetching = false;
+
+      function applyDensityForCount(countVal) {
+        if (!sheetCardEl) return;
+        const n = Number(countVal) || 0;
+        sheetCardEl.classList.remove('compact-mid', 'compact-high');
+        if (n >= 15) {
+          sheetCardEl.classList.add('compact-high');
+        } else if (n >= 9) {
+          sheetCardEl.classList.add('compact-mid');
+        }
+      }
+
+      function updatePrintScale() {
+        if (!sheetCardEl) return;
+        // Dostępna wysokość na A4 landscape (210mm ~= 793px) minus marginesy i zapas drukarki
+        const maxPrintableHeightPx = 700;
+        const currentHeight = sheetCardEl.scrollHeight || sheetCardEl.getBoundingClientRect().height || 0;
+        if (currentHeight > maxPrintableHeightPx && currentHeight > 0) {
+          const computedScale = Math.max(0.55, Math.min(1, maxPrintableHeightPx / currentHeight));
+          document.documentElement.style.setProperty('--print-scale', computedScale.toFixed(3));
+        } else {
+          document.documentElement.style.setProperty('--print-scale', '1');
+        }
+      }
 
       function escapeHtml(text) {
         return String(text ?? '')
@@ -1074,6 +1169,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
           if (countLabelEl) countLabelEl.textContent = data.etykieta_liczby;
           nEl.textContent = data.n;
           formatEl.textContent = data.format;
+          applyDensityForCount(data.n);
           renderUpperStage(data);
           renderBracket(data);
         }
@@ -1110,12 +1206,15 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
           });
       }
 
+      const initialN = <?php echo (int)$dane['n']; ?>;
+      applyDensityForCount(initialN);
+
       lastSignature = JSON.stringify({
         gra_id: <?php echo (int)$dane['gra_id']; ?>,
         nazwa_gry: <?php echo json_encode($dane['nazwa_gry'], JSON_UNESCAPED_UNICODE); ?>,
         czy_1v1: <?php echo json_encode($dane['czy_1v1']); ?>,
         etykieta_liczby: <?php echo json_encode($dane['etykieta_liczby'], JSON_UNESCAPED_UNICODE); ?>,
-        n: <?php echo (int)$dane['n']; ?>,
+        n: initialN,
         format: <?php echo json_encode($dane['format'], JSON_UNESCAPED_UNICODE); ?>,
         pary: <?php echo json_encode($dane['pary_pucharowe'], JSON_UNESCAPED_UNICODE); ?>,
         a: <?php echo json_encode($dane['druzyny_grupa_a'], JSON_UNESCAPED_UNICODE); ?>,
@@ -1123,6 +1222,23 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         s: <?php echo json_encode($dane['lista_1v1'], JSON_UNESCAPED_UNICODE); ?>,
         gry: <?php echo json_encode($dane['gry'], JSON_UNESCAPED_UNICODE); ?>
       });
+
+      window.addEventListener('beforeprint', function () {
+        applyDensityForCount(nEl ? nEl.textContent : initialN);
+        updatePrintScale();
+      });
+
+      window.addEventListener('afterprint', function () {
+        document.documentElement.style.setProperty('--print-scale', '1');
+      });
+
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          applyDensityForCount(nEl ? nEl.textContent : initialN);
+          updatePrintScale();
+          window.print();
+        });
+      }
 
       selectEl.addEventListener('change', function () {
         fetchSheetData(this.value, { updateUrl: true, fallbackReload: true });
