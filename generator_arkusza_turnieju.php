@@ -260,42 +260,42 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
     .sheet-card {
       width: 100%;
-      max-width: 600px;
+      max-width: 1040px;
       background: #ffffff;
       color: #000000;
       border: 0;
       box-shadow: none;
-      padding: 20px 26px 24px 26px;
+      padding: 14px 20px 18px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
     .sheet-title {
-      font-size: 1.7rem;
+      font-size: 1.35rem;
       font-weight: 900;
       text-transform: uppercase;
       text-align: center;
       color: #000000;
       background: #ffffff;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .sheet-meta {
       text-align: center;
-      font-size: 1.05rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      line-height: 1.35;
+      line-height: 1.25;
       color: #000000;
       background: #ffffff;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
     .groups-row {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 10px;
       align-items: start;
       background: #ffffff;
     }
@@ -308,7 +308,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     .group-table {
       width: 100%;
       border-collapse: collapse;
-      border: 4px solid #000000;
+      border: 3px solid #000000;
       table-layout: fixed;
       background: #ffffff;
     }
@@ -321,23 +321,23 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       background: #ffffff !important;
       background-color: #ffffff !important;
       color: #000000 !important;
-      border: 4px solid #000000 !important;
+      border: 3px solid #000000 !important;
     }
 
     .group-title-th {
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       font-weight: 900;
       text-transform: uppercase;
       text-align: center;
-      padding: 7px 8px;
+      padding: 4px 6px;
     }
 
     .group-col-th {
-      font-size: 0.85rem;
+      font-size: 0.76rem;
       font-weight: 900;
       text-transform: uppercase;
       text-align: left;
-      padding: 5px 8px;
+      padding: 3px 6px;
     }
 
     .group-col-pts {
@@ -346,9 +346,9 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     }
 
     .group-cell {
-      height: 34px;
-      padding: 4px 8px;
-      font-size: 0.85rem;
+      height: 22px;
+      padding: 2px 6px;
+      font-size: 0.76rem;
       font-weight: 800;
       word-break: break-word;
     }
@@ -356,8 +356,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     .stage-divider {
       width: 100%;
       border: 0;
-      border-top: 4px solid #000000;
-      margin: 22px 0;
+      border-top: 3px solid #000000;
+      margin: 10px 0;
       background: #ffffff;
     }
 
@@ -365,14 +365,14 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 26px 1.08fr 26px 1fr;
-      grid-template-rows: auto 16px auto;
+      grid-template-rows: auto 12px auto;
       align-items: center;
       background: #ffffff;
     }
 
     .top4-box {
-      height: 96px;
-      border: 4px solid #000000;
+      height: 76px;
+      border: 3px solid #000000;
       background: #ffffff;
       display: flex;
       flex-direction: column;
@@ -403,10 +403,10 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
     .top4-bracket-arm-left {
       width: 100%;
-      height: 116px;
-      border-top: 4px solid #000000;
-      border-right: 4px solid #000000;
-      border-bottom: 4px solid #000000;
+      height: 94px;
+      border-top: 3px solid #000000;
+      border-right: 3px solid #000000;
+      border-bottom: 3px solid #000000;
       position: relative;
       background: #ffffff;
     }
@@ -417,17 +417,17 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       right: -13px;
       top: 50%;
       width: 13px;
-      height: 4px;
+      height: 3px;
       transform: translateY(-50%);
       background: #000000;
     }
 
     .top4-bracket-arm-right {
       width: 100%;
-      height: 116px;
-      border-top: 4px solid #000000;
-      border-left: 4px solid #000000;
-      border-bottom: 4px solid #000000;
+      height: 94px;
+      border-top: 3px solid #000000;
+      border-left: 3px solid #000000;
+      border-bottom: 3px solid #000000;
       position: relative;
       background: #ffffff;
     }
@@ -438,7 +438,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       left: -13px;
       top: 50%;
       width: 13px;
-      height: 4px;
+      height: 3px;
       transform: translateY(-50%);
       background: #000000;
     }
@@ -464,7 +464,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18%;
-      height: 22px;
+      height: 14px;
       background: #ffffff;
     }
 
@@ -481,10 +481,10 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       left: 25%;
       right: 25%;
       top: 0;
-      height: 11px;
-      border-left: 4px solid #000000;
-      border-right: 4px solid #000000;
-      border-bottom: 4px solid #000000;
+      height: 7px;
+      border-left: 3px solid #000000;
+      border-right: 3px solid #000000;
+      border-bottom: 3px solid #000000;
       background: #ffffff;
     }
 
@@ -492,9 +492,9 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       content: "";
       position: absolute;
       left: 50%;
-      top: 11px;
-      width: 4px;
-      height: 11px;
+      top: 7px;
+      width: 3px;
+      height: 7px;
       transform: translateX(-50%);
       background: #000000;
     }
@@ -509,7 +509,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
     .top8-conn-2to1 {
       width: 68%;
-      height: 22px;
+      height: 14px;
       position: relative;
       background: #ffffff;
     }
@@ -520,10 +520,10 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       left: 25%;
       right: 25%;
       top: 0;
-      height: 11px;
-      border-left: 4px solid #000000;
-      border-right: 4px solid #000000;
-      border-bottom: 4px solid #000000;
+      height: 7px;
+      border-left: 3px solid #000000;
+      border-right: 3px solid #000000;
+      border-bottom: 3px solid #000000;
       background: #ffffff;
     }
 
@@ -531,9 +531,9 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       content: "";
       position: absolute;
       left: 50%;
-      top: 11px;
-      width: 4px;
-      height: 11px;
+      top: 7px;
+      width: 3px;
+      height: 7px;
       transform: translateX(-50%);
       background: #000000;
     }
@@ -547,8 +547,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
     .top8-box {
       width: 100%;
-      height: 86px;
-      border: 4px solid #000000;
+      height: 68px;
+      border: 3px solid #000000;
       background: #ffffff;
       display: flex;
       flex-direction: column;
@@ -558,8 +558,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     .match-slot {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 22%;
-      border-bottom: 3px solid #000000;
+      grid-template-columns: 1fr 20%;
+      border-bottom: 2px solid #000000;
       background: #ffffff;
     }
 
@@ -569,7 +569,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
     .match-team {
       padding: 2px 4px;
-      font-size: 0.48rem;
+      font-size: 0.54rem;
       line-height: 1;
       font-weight: 800;
       text-transform: uppercase;
@@ -578,13 +578,13 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       overflow: hidden;
       color: #000000;
       background: #ffffff;
-      border-right: 3px solid #000000;
+      border-right: 2px solid #000000;
       display: block;
     }
 
     .top8-row-4 .match-team {
       padding: 2px 3px;
-      font-size: 0.52rem;
+      font-size: 0.44rem;
     }
 
     .match-wins {
@@ -602,8 +602,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
     @media print {
       @page {
-        size: A4 portrait;
-        margin: 12mm;
+        size: A4 landscape;
+        margin: 8mm;
       }
 
       body {
@@ -637,72 +637,26 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         padding: 0 !important;
       }
 
-      .group-table,
-      .group-table thead,
-      .group-table tbody,
-      .group-table tr,
-      .group-table th,
-      .group-table td {
-        background: #ffffff !important;
-        background-color: #ffffff !important;
-        color: #000000 !important;
-        border: 4px solid #000000 !important;
-      }
-
-      .top4-box,
-      .top8-box {
-        border: 4px solid #000000 !important;
-        background: #ffffff !important;
-      }
-
-      .top4-bracket-arm-left {
-        border-top: 4px solid #000000 !important;
-        border-right: 4px solid #000000 !important;
-        border-bottom: 4px solid #000000 !important;
-      }
-
-      .top4-bracket-arm-left::after,
-      .top4-bracket-arm-right::after,
-      .top8-pair-link::after,
-      .top8-conn-2to1::after {
-        background: #000000 !important;
-      }
-
-      .top4-bracket-arm-right {
-        border-top: 4px solid #000000 !important;
-        border-left: 4px solid #000000 !important;
-        border-bottom: 4px solid #000000 !important;
-      }
-
-      .top8-pair-link::before,
-      .top8-conn-2to1::before {
-        border-left: 4px solid #000000 !important;
-        border-right: 4px solid #000000 !important;
-        border-bottom: 4px solid #000000 !important;
-      }
-
-      .match-slot {
-        border-bottom: 3px solid #000000 !important;
-        background: #ffffff !important;
-      }
-
-      .match-slot:last-child {
-        border-bottom: 0 !important;
-      }
-
-      .match-team {
-        border-right: 3px solid #000000 !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-
-      .match-wins {
-        background: #ffffff !important;
-        color: #000000 !important;
+      .group-cell {
+        height: 20px;
+        font-size: 0.72rem;
       }
 
       .stage-divider {
-        border-top: 4px solid #000000 !important;
+        margin: 8px 0;
+      }
+
+      .top4-box {
+        height: 68px;
+      }
+
+      .top4-bracket-arm-left,
+      .top4-bracket-arm-right {
+        height: 82px;
+      }
+
+      .top8-box {
+        height: 62px;
       }
     }
   </style>
