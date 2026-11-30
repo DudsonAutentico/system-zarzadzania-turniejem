@@ -117,6 +117,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['a
             $komunikat_zgloszenia = "Ten login jest już zajęty lub oczekuje na zatwierdzenie!";
         } else {
             $haslo_hash = password_hash($haslo, PASSWORD_BCRYPT, ['cost' => 12]);
+
+            // Pierwsza osoba w systemie zostaje od razu głównym administratorem (id = 1)
+            // i uzyskuje natychmiastowy dostęp do panelu, bez oczekiwania na zatwierdzenie.
+            $liczba_adminow = (int)$pdo->query("SELECT COUNT(*) FROM administratorzy")->fetchColumn();
+            if ($liczba_adminow === 0) {
+                $stmt = $pdo->prepare("INSERT INTO administratorzy (id, login, imie, nazwisko, telefon, haslo, czy_aktywny) VALUES (1, ?, ?, ?, ?, ?, 1)");
+                $stmt->execute([$login, $imie, $nazwisko, $telefon, $haslo_hash]);
+                $_SESSION['zalogowany_admin'] = $login;
+                header("Location: admin.php");
+                exit;
+            }
+
             $stmt = $pdo->prepare("INSERT INTO rejestracje_adminow (imie, nazwisko, login, haslo, telefon, uzasadnienie, czy_zatwierdzone) VALUES (?, ?, ?, ?, ?, ?, 0)");
             $stmt->execute([$imie, $nazwisko, $login, $haslo_hash, $telefon, $uzasadnienie]);
 
@@ -394,6 +406,18 @@ if (isset($_SESSION['zalogowany_admin'], $_GET['decyzja'], $_GET['id'])) {
       <?php endif; ?>
 
     <?php else: ?>
+
+      <?php
+        $brak_adminow = ((int)$pdo->query("SELECT COUNT(*) FROM administratorzy")->fetchColumn() === 0);
+      ?>
+
+      <?php if ($brak_adminow): ?>
+        <p style="color: #00ff87; font-weight: 700; margin-bottom: 15px; line-height: 1.5;">
+          To pierwsze uruchomienie systemu — nie ma jeszcze żadnego administratora.
+          Wypełnij formularz „Zgłoszenie o dostęp” poniżej (wpisz login, hasło oraz pozostałe dane),
+          a otrzymasz od razu pełny dostęp do panelu jako główny administrator.
+        </p>
+      <?php endif; ?>
 
       <section>
         <h2>Logowanie administratora</h2>
