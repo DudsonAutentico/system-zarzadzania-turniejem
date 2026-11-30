@@ -412,11 +412,14 @@ if (isset($_SESSION['zalogowany_admin'], $_GET['decyzja'], $_GET['id'])) {
       ?>
 
       <?php if ($brak_adminow): ?>
-        <p style="color: #00ff87; font-weight: 700; margin-bottom: 15px; line-height: 1.5;">
-          To pierwsze uruchomienie systemu — nie ma jeszcze żadnego administratora.
-          Wypełnij formularz „Zgłoszenie o dostęp” poniżej (wpisz login, hasło oraz pozostałe dane),
-          a otrzymasz od razu pełny dostęp do panelu jako główny administrator.
-        </p>
+        <section class="hint-pierwsze-uruchomienie">
+          <h3>Pierwsze uruchomienie systemu</h3>
+          <p>
+            Nie ma jeszcze żadnego administratora. Wypełnij formularz „Zgłoszenie o dostęp” poniżej
+            (wpisz login, hasło oraz pozostałe dane), a otrzymasz od razu pełny dostęp do panelu
+            jako główny administrator.
+          </p>
+        </section>
       <?php endif; ?>
 
       <section>
