@@ -24,8 +24,29 @@ register_shutdown_function(function () {
 require_once __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/db.php';
 
-$moj_login = "DudsonAutentico";
-$czy_glowny_admin = isset($_SESSION['zalogowany_admin']) && $_SESSION['zalogowany_admin'] === $moj_login;
+// Sprawdzamy czy aktualnie zalogowany użytkownik to główny admin (id = 1 w tabeli administratorzy)
+$czy_glowny_admin = false;
+if (isset($_SESSION['zalogowany_admin']) && trim((string)$_SESSION['zalogowany_admin']) !== '') {
+    $login_admina = trim((string)$_SESSION['zalogowany_admin']);
+    if (isset($pdo) && $pdo instanceof PDO) {
+        $stmt_admin = $pdo->prepare("SELECT id FROM administratorzy WHERE login = ? LIMIT 1");
+        $stmt_admin->execute([$login_admina]);
+        $admin_id = $stmt_admin->fetchColumn();
+        $czy_glowny_admin = ($admin_id !== false && (int)$admin_id === 1);
+    } elseif (isset($link) && $link instanceof mysqli) {
+        $stmt_admin = $link->prepare("SELECT id FROM administratorzy WHERE login = ? LIMIT 1");
+        if ($stmt_admin) {
+            $stmt_admin->bind_param('s', $login_admina);
+            $stmt_admin->execute();
+            $stmt_admin->bind_result($admin_id);
+            if ($stmt_admin->fetch()) {
+                $czy_glowny_admin = ((int)$admin_id === 1);
+            }
+            $stmt_admin->close();
+        }
+    }
+}
+
 $biezaca_strona = basename($_SERVER['PHP_SELF']);
 $edytowany_uczestnik = null;
 
