@@ -41,10 +41,10 @@ Wszystkie pliki znajdują się w jednym katalogu:
 
 2. **Konfiguracja `db.php`:**
    - W sekcji `MANAGE TWOJASUBDOMENA.INFINITYFREE.ME` (np. `MANAGE TGK-IMIE-NAZWISKO.INFINITYFREE.ME`) znajdź `Files` i kliknij.
-- Pojawią się opcje `File Manager` i `FTP Details`. Kliknij `File Manager`.
-- Na stronie w nowej karcie znajdź folder ze swoją subdomeną i kliknij go.
-- Kliknij folder `htdocs`, który się tam pojawi.
-- Otwórz plik `db.php`.
+   - Pojawią się opcje `File Manager` i `FTP Details`. Kliknij `File Manager`.
+   - Na stronie w nowej karcie znajdź folder ze swoją subdomeną i kliknij go.
+   - Kliknij folder `htdocs`, który się tam pojawi.
+   - Otwórz plik `db.php`.
    - Wpisz swoje dane dostępowe do bazy w zmiennych `$host`, `$user`, `$pass` oraz `$db` i połącz się przez `mysqli` (`$link`) z kodowaniem `utf8mb4`.
 
    Tak powinno to wyglądać:
