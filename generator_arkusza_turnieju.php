@@ -83,8 +83,24 @@ function pobierzWpisyPoGrze(?PDO $pdo, array $gry): array
     return $wpisyPoGrze;
 }
 
-function zbudujEtykietyPucharowe(bool $czyTop8): array
+function zbudujEtykietyPucharowe(bool $czyTop8, bool $czy1v1): array
 {
+    if ($czy1v1) {
+        if (!$czyTop8) {
+            return [
+                ['', ''],
+                ['', ''],
+            ];
+        }
+
+        return [
+            ['', ''],
+            ['', ''],
+            ['', ''],
+            ['', ''],
+        ];
+    }
+
     if (!$czyTop8) {
         return [
             ['DRUŻYNA Z 1 MIEJSCA Z GRUPY A', 'DRUŻYNA Z 2 MIEJSCA Z GRUPY B'],
@@ -159,7 +175,7 @@ function zbudujDaneArkusza(array $gry, array $wpisyPoGrze, int $zadaneId): array
         'n' => $n,
         'format' => $format,
         'czy_top8' => $czyTop8,
-        'pary_pucharowe' => zbudujEtykietyPucharowe($czyTop8),
+        'pary_pucharowe' => zbudujEtykietyPucharowe($czyTop8, $czy1v1),
         'wiersze_grupy_a' => $wierszeGrupyA,
         'wiersze_grupy_b' => $wierszeGrupyB,
         'druzyny_grupa_a' => $grupaA,
@@ -229,10 +245,14 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       text-transform: uppercase;
     }
 
-    .control-group select {
+    .control-group select,
+    #gra_id {
+      min-width: 280px;
+      width: auto;
+      max-width: 100%;
       height: 36px;
-      padding: 0 10px;
-      font-size: 0.9rem;
+      padding: 0 12px;
+      font-size: 0.92rem;
     }
 
     .btn {
@@ -880,6 +900,11 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       function getKnockoutPairs(data) {
         if (Array.isArray(data.pary_pucharowe) && data.pary_pucharowe.length > 0) {
           return data.pary_pucharowe;
+        }
+        if (Boolean(data.czy_1v1)) {
+          return !data.czy_top8
+            ? [['', ''], ['', '']]
+            : [['', ''], ['', ''], ['', ''], ['', '']];
         }
         if (!data.czy_top8) {
           return [
