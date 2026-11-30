@@ -458,3 +458,26 @@ body.screen-mode .icons-credit {
   background: rgba(255, 0, 135, 0.14);
   border: 1px solid rgba(255, 0, 135, 0.4);
 }
+
+/* Wskazówka przy pierwszym uruchomieniu systemu */
+.hint-pierwsze-uruchomienie {
+  margin-bottom: 20px;
+  padding: 15px;
+  border: 1px solid rgba(0, 255, 135, 0.4);
+  border-radius: 8px;
+  background: rgba(0, 255, 135, 0.08);
+  text-align: center;
+}
+
+.hint-pierwsze-uruchomienie h3 {
+  margin: 0 0 8px 0;
+  color: #00ff87;
+  font-size: 11pt;
+}
+
+.hint-pierwsze-uruchomienie p {
+  margin: 0;
+  color: #ffebd7;
+  font-size: 10pt;
+  line-height: 1.5;
+}
