@@ -83,6 +83,23 @@ function pobierzWpisyPoGrze(?PDO $pdo, array $gry): array
     return $wpisyPoGrze;
 }
 
+function zbudujEtykietyPucharowe(bool $czyTop8): array
+{
+    if (!$czyTop8) {
+        return [
+            ['DRUŻYNA Z 1 MIEJSCA Z GRUPY A', 'DRUŻYNA Z 2 MIEJSCA Z GRUPY B'],
+            ['DRUŻYNA Z 1 MIEJSCA Z GRUPY B', 'DRUŻYNA Z 2 MIEJSCA Z GRUPY A'],
+        ];
+    }
+
+    return [
+        ['DRUŻYNA Z 1 MIEJSCA Z GRUPY A', 'DRUŻYNA Z 4 MIEJSCA Z GRUPY B'],
+        ['DRUŻYNA Z 3 MIEJSCA Z GRUPY B', 'DRUŻYNA Z 2 MIEJSCA Z GRUPY A'],
+        ['DRUŻYNA Z 1 MIEJSCA Z GRUPY B', 'DRUŻYNA Z 4 MIEJSCA Z GRUPY A'],
+        ['DRUŻYNA Z 3 MIEJSCA Z GRUPY A', 'DRUŻYNA Z 2 MIEJSCA Z GRUPY B'],
+    ];
+}
+
 function zbudujDaneArkusza(array $gry, array $wpisyPoGrze, int $zadaneId): array
 {
     $wybranaGraId = 0;
@@ -142,6 +159,7 @@ function zbudujDaneArkusza(array $gry, array $wpisyPoGrze, int $zadaneId): array
         'n' => $n,
         'format' => $format,
         'czy_top8' => $czyTop8,
+        'pary_pucharowe' => zbudujEtykietyPucharowe($czyTop8),
         'wiersze_grupy_a' => $wierszeGrupyA,
         'wiersze_grupy_b' => $wierszeGrupyB,
         'druzyny_grupa_a' => $grupaA,
@@ -353,7 +371,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     }
 
     .top4-box {
-      height: 72px;
+      height: 96px;
       border: 4px solid #000000;
       background: #ffffff;
       display: flex;
@@ -385,7 +403,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
     .top4-bracket-arm-left {
       width: 100%;
-      height: 92px;
+      height: 116px;
       border-top: 4px solid #000000;
       border-right: 4px solid #000000;
       border-bottom: 4px solid #000000;
@@ -406,7 +424,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
     .top4-bracket-arm-right {
       width: 100%;
-      height: 92px;
+      height: 116px;
       border-top: 4px solid #000000;
       border-left: 4px solid #000000;
       border-bottom: 4px solid #000000;
@@ -437,7 +455,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
     }
 
@@ -529,7 +547,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
     .top8-box {
       width: 100%;
-      height: 64px;
+      height: 86px;
       border: 4px solid #000000;
       background: #ffffff;
       display: flex;
@@ -540,7 +558,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     .match-slot {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 34%;
+      grid-template-columns: 1fr 22%;
       border-bottom: 3px solid #000000;
       background: #ffffff;
     }
@@ -550,20 +568,28 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     }
 
     .match-team {
-      padding: 2px 6px;
-      font-size: 0.66rem;
+      padding: 2px 4px;
+      font-size: 0.48rem;
+      line-height: 1;
       font-weight: 800;
       text-transform: uppercase;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
       color: #000000;
       background: #ffffff;
       border-right: 3px solid #000000;
-      display: flex;
-      align-items: center;
+      display: block;
+    }
+
+    .top8-row-4 .match-team {
+      padding: 2px 3px;
+      font-size: 0.52rem;
     }
 
     .match-wins {
       padding: 2px 4px;
-      font-size: 0.62rem;
+      font-size: 0.64rem;
       font-weight: 900;
       text-transform: uppercase;
       color: #000000;
@@ -796,12 +822,13 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
       <hr class="stage-divider">
 
+      <?php $pary = $dane['pary_pucharowe']; ?>
       <div id="bracket-container" style="width: 100%;">
         <?php if (!$dane['czy_top8']): ?>
           <section class="bracket-top4" aria-label="Faza pucharowa Top 4">
             <div class="top4-box top4-left-top">
-              <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-              <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
+              <div class="match-slot"><span class="match-team"><?php echo htmlspecialchars($pary[0][0], ENT_QUOTES, 'UTF-8'); ?></span><span class="match-wins"></span></div>
+              <div class="match-slot"><span class="match-team"><?php echo htmlspecialchars($pary[0][1], ENT_QUOTES, 'UTF-8'); ?></span><span class="match-wins"></span></div>
             </div>
             <div class="top4-conn-left">
               <div class="top4-bracket-arm-left"></div>
@@ -814,8 +841,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
               <div class="top4-bracket-arm-right"></div>
             </div>
             <div class="top4-box top4-right-top">
-              <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-              <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
+              <div class="match-slot"><span class="match-team"><?php echo htmlspecialchars($pary[1][0], ENT_QUOTES, 'UTF-8'); ?></span><span class="match-wins"></span></div>
+              <div class="match-slot"><span class="match-team"><?php echo htmlspecialchars($pary[1][1], ENT_QUOTES, 'UTF-8'); ?></span><span class="match-wins"></span></div>
             </div>
             <div class="top4-box top4-left-bot">
               <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
@@ -829,22 +856,12 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         <?php else: ?>
           <section class="bracket-top8" aria-label="Faza pucharowa Top 8">
             <div class="top8-row-4">
-              <div class="top8-box">
-                <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-                <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-              </div>
-              <div class="top8-box">
-                <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-                <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-              </div>
-              <div class="top8-box">
-                <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-                <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-              </div>
-              <div class="top8-box">
-                <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-                <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-              </div>
+              <?php for ($k = 0; $k < 4; $k++): ?>
+                <div class="top8-box">
+                  <div class="match-slot"><span class="match-team"><?php echo htmlspecialchars($pary[$k][0], ENT_QUOTES, 'UTF-8'); ?></span><span class="match-wins"></span></div>
+                  <div class="match-slot"><span class="match-team"><?php echo htmlspecialchars($pary[$k][1], ENT_QUOTES, 'UTF-8'); ?></span><span class="match-wins"></span></div>
+                </div>
+              <?php endfor; ?>
             </div>
             <div class="top8-conn-4to2">
               <div class="top8-pair-link"></div>
@@ -890,11 +907,6 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       let lastSignature = '';
       let isFetching = false;
 
-      const matchBoxHtml = `
-        <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-        <div class="match-slot"><span class="match-team"></span><span class="match-wins"></span></div>
-      `;
-
       function escapeHtml(text) {
         return String(text ?? '')
           .replace(/&/g, '&amp;')
@@ -902,6 +914,31 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#039;');
+      }
+
+      function buildMatchBoxHtml(topTeam = '', bottomTeam = '') {
+        return `
+          <div class="match-slot"><span class="match-team">${escapeHtml(topTeam)}</span><span class="match-wins"></span></div>
+          <div class="match-slot"><span class="match-team">${escapeHtml(bottomTeam)}</span><span class="match-wins"></span></div>
+        `;
+      }
+
+      function getKnockoutPairs(data) {
+        if (Array.isArray(data.pary_pucharowe) && data.pary_pucharowe.length > 0) {
+          return data.pary_pucharowe;
+        }
+        if (!data.czy_top8) {
+          return [
+            ['DRUŻYNA Z 1 MIEJSCA Z GRUPY A', 'DRUŻYNA Z 2 MIEJSCA Z GRUPY B'],
+            ['DRUŻYNA Z 1 MIEJSCA Z GRUPY B', 'DRUŻYNA Z 2 MIEJSCA Z GRUPY A'],
+          ];
+        }
+        return [
+          ['DRUŻYNA Z 1 MIEJSCA Z GRUPY A', 'DRUŻYNA Z 4 MIEJSCA Z GRUPY B'],
+          ['DRUŻYNA Z 3 MIEJSCA Z GRUPY B', 'DRUŻYNA Z 2 MIEJSCA Z GRUPY A'],
+          ['DRUŻYNA Z 1 MIEJSCA Z GRUPY B', 'DRUŻYNA Z 4 MIEJSCA Z GRUPY A'],
+          ['DRUŻYNA Z 3 MIEJSCA Z GRUPY A', 'DRUŻYNA Z 2 MIEJSCA Z GRUPY B'],
+        ];
       }
 
       function syncSelectOptions(gry, activeId) {
@@ -986,43 +1023,49 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         }
       }
 
-      function renderBracket(czyTop8) {
+      function renderBracket(data) {
+        const czyTop8 = Boolean(data.czy_top8);
+        const pary = getKnockoutPairs(data);
+        const emptyBox = buildMatchBoxHtml('', '');
+
         if (!czyTop8) {
+          const leftTop = buildMatchBoxHtml(pary[0]?.[0] ?? '', pary[0]?.[1] ?? '');
+          const rightTop = buildMatchBoxHtml(pary[1]?.[0] ?? '', pary[1]?.[1] ?? '');
+
           bracketEl.innerHTML = `
             <section class="bracket-top4" aria-label="Faza pucharowa Top 4">
-              <div class="top4-box top4-left-top">${matchBoxHtml}</div>
+              <div class="top4-box top4-left-top">${leftTop}</div>
               <div class="top4-conn-left">
                 <div class="top4-bracket-arm-left"></div>
               </div>
-              <div class="top4-box top4-center">${matchBoxHtml}</div>
+              <div class="top4-box top4-center">${emptyBox}</div>
               <div class="top4-conn-right">
                 <div class="top4-bracket-arm-right"></div>
               </div>
-              <div class="top4-box top4-right-top">${matchBoxHtml}</div>
-              <div class="top4-box top4-left-bot">${matchBoxHtml}</div>
-              <div class="top4-box top4-right-bot">${matchBoxHtml}</div>
+              <div class="top4-box top4-right-top">${rightTop}</div>
+              <div class="top4-box top4-left-bot">${emptyBox}</div>
+              <div class="top4-box top4-right-bot">${emptyBox}</div>
             </section>
           `;
         } else {
+          const qfHtml = [0, 1, 2, 3]
+            .map((i) => `<div class="top8-box">${buildMatchBoxHtml(pary[i]?.[0] ?? '', pary[i]?.[1] ?? '')}</div>`)
+            .join('');
+
           bracketEl.innerHTML = `
             <section class="bracket-top8" aria-label="Faza pucharowa Top 8">
-              <div class="top8-row-4">
-                <div class="top8-box">${matchBoxHtml}</div>
-                <div class="top8-box">${matchBoxHtml}</div>
-                <div class="top8-box">${matchBoxHtml}</div>
-                <div class="top8-box">${matchBoxHtml}</div>
-              </div>
+              <div class="top8-row-4">${qfHtml}</div>
               <div class="top8-conn-4to2">
                 <div class="top8-pair-link"></div>
                 <div class="top8-pair-link"></div>
               </div>
               <div class="top8-row-2">
-                <div class="top8-box">${matchBoxHtml}</div>
-                <div class="top8-box">${matchBoxHtml}</div>
+                <div class="top8-box">${emptyBox}</div>
+                <div class="top8-box">${emptyBox}</div>
               </div>
               <div class="top8-conn-2to1"></div>
               <div class="top8-row-1">
-                <div class="top8-box">${matchBoxHtml}</div>
+                <div class="top8-box">${emptyBox}</div>
               </div>
             </section>
           `;
@@ -1037,6 +1080,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
           etykieta_liczby: data.etykieta_liczby,
           n: data.n,
           format: data.format,
+          pary: data.pary_pucharowe,
           a: data.druzyny_grupa_a,
           b: data.druzyny_grupa_b,
           s: data.lista_1v1,
@@ -1052,7 +1096,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
           nEl.textContent = data.n;
           formatEl.textContent = data.format;
           renderUpperStage(data);
-          renderBracket(Boolean(data.czy_top8));
+          renderBracket(data);
         }
 
         if (updateUrl) {
@@ -1074,9 +1118,6 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
           })
           .then((data) => {
             applyData(data, Boolean(options.updateUrl));
-            if (options.fallbackReload) {
-              // zachowane dla bezpieczeństwa przy awarii sieci
-            }
           })
           .catch(() => {
             if (options.fallbackReload) {
@@ -1097,6 +1138,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         etykieta_liczby: <?php echo json_encode($dane['etykieta_liczby'], JSON_UNESCAPED_UNICODE); ?>,
         n: <?php echo (int)$dane['n']; ?>,
         format: <?php echo json_encode($dane['format'], JSON_UNESCAPED_UNICODE); ?>,
+        pary: <?php echo json_encode($dane['pary_pucharowe'], JSON_UNESCAPED_UNICODE); ?>,
         a: <?php echo json_encode($dane['druzyny_grupa_a'], JSON_UNESCAPED_UNICODE); ?>,
         b: <?php echo json_encode($dane['druzyny_grupa_b'], JSON_UNESCAPED_UNICODE); ?>,
         s: <?php echo json_encode($dane['lista_1v1'], JSON_UNESCAPED_UNICODE); ?>,
