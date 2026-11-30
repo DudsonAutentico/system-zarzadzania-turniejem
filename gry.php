@@ -1,16 +1,33 @@
 <?php
 require_once __DIR__ . '/auth_check.php';
-require_once __DIR__ . '/db.php'; // Pobieramy gotowy obiekt $pdo z pliku konfiguracyjnego
+require_once __DIR__ . '/db.php'; // Pobieramy gotowy obiekt $pdo (lub $link) z pliku konfiguracyjnego
 
-// Definiujemy login głównego administratora, który ma pełne uprawnienia do zarządzania grami
-$moj_login = "DudsonAutentico"; // <-- TUTAJ WPISZ SWÓJ DOKŁADNY LOGIN Z BAZY DANYCH
-
-// Sprawdzamy czy aktualnie zalogowany użytkownik to główny admin
-$czy_glowny_admin = isset($_SESSION['zalogowany_admin']) && $_SESSION['zalogowany_admin'] === $moj_login;
+// Sprawdzamy czy aktualnie zalogowany użytkownik to główny admin (id = 1 w tabeli administratorzy)
+$czy_glowny_admin = false;
+if (isset($_SESSION['zalogowany_admin']) && trim((string)$_SESSION['zalogowany_admin']) !== '') {
+    $login_admina = trim((string)$_SESSION['zalogowany_admin']);
+    if (isset($pdo) && $pdo instanceof PDO) {
+        $stmt_admin = $pdo->prepare("SELECT id FROM administratorzy WHERE login = ? LIMIT 1");
+        $stmt_admin->execute([$login_admina]);
+        $admin_id = $stmt_admin->fetchColumn();
+        $czy_glowny_admin = ($admin_id !== false && (int)$admin_id === 1);
+    } elseif (isset($link) && $link instanceof mysqli) {
+        $stmt_admin = $link->prepare("SELECT id FROM administratorzy WHERE login = ? LIMIT 1");
+        if ($stmt_admin) {
+            $stmt_admin->bind_param('s', $login_admina);
+            $stmt_admin->execute();
+            $stmt_admin->bind_result($admin_id);
+            if ($stmt_admin->fetch()) {
+                $czy_glowny_admin = ((int)$admin_id === 1);
+            }
+            $stmt_admin->close();
+        }
+    }
+}
 
 $komunikat = "";
 
-// Obsługa akcji (soft delete, przywrócenie) - tylko dla głównego admina
+// Obsługa akcji (soft delete, przywrócenie) - tylko dla głównego admina (id = 1)
 if ($czy_glowny_admin && isset($_GET['akcja']) && isset($_GET['id'])) {
     $id = (int)$_GET['id'];
     $akcja = $_GET['akcja'];
@@ -29,7 +46,7 @@ if ($czy_glowny_admin && isset($_GET['akcja']) && isset($_GET['id'])) {
     }
 }
 
-// Obsługa dodawania nowej gry (z wymuszeniem X = Y) - tylko dla głównego admina
+// Obsługa dodawania nowej gry (z wymuszeniem X = Y) - tylko dla głównego admina (id = 1)
 if ($czy_glowny_admin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja_formularza']) && $_POST['akcja_formularza'] === 'dodaj_gre') {
     $tytul = trim($_POST['nazwa_gry']);
     $p1 = (int)($_POST['p_1'] ?? 1);
@@ -45,7 +62,7 @@ if ($czy_glowny_admin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['
     }
 }
 
-// Obsługa edycji gry (z wymuszeniem X = Y) - tylko dla głównego admina
+// Obsługa edycji gry (z wymuszeniem X = Y) - tylko dla głównego admina (id = 1)
 if ($czy_glowny_admin && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja_formularza']) && $_POST['akcja_formularza'] === 'edytuj_gre') {
     $id = (int)$_POST['edycja_id'];
     $tytul = trim($_POST['edycja_tytul']);
