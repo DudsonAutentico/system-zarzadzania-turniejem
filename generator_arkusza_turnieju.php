@@ -24,7 +24,7 @@ function pobierzAktywneGry(?PDO $pdo): array
 
 function czyGraJest1v1(string $nazwaGry): bool
 {
-    return (bool)preg_match('/\b1\s*(?:v|vs\.?)\s*1\b/iu', $nazwaGry);
+    return (bool)preg_match('/(?:\b1\s*(?:v|vs\.?)\s*1\b|\bsolo\b|\bindywidualn\w*)/iu', $nazwaGry);
 }
 
 function pobierzWpisyPoGrze(?PDO $pdo, array $gry): array
