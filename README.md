@@ -6,7 +6,7 @@ Aplikacja w PHP + MySQL (PDO) do obsługi turniejów, gier, sędziów, administr
 
 Wszystkie pliki znajdują się w jednym katalogu:
 - `db.php` — połączenie z bazą danych przez PDO (`utf8mb4`).
-- `baza.sql` (lub `turniej.sql`) — struktura tabel bazy danych (`InnoDB`, `utf8mb4`) bez poleceń `CREATE DATABASE` oraz `USE` (`administratorzy`, `gry`, `rejestracje_adminow`, `uczestnicy`).
+- `turniej.sql` — struktura tabel bazy danych (`InnoDB`, `utf8mb4`) bez poleceń `CREATE DATABASE` oraz `USE` (`administratorzy`, `gry`, `rejestracje_adminow`, `uczestnicy`).
 - `install.php` — jednorazowy skrypt importujący strukturę z pliku SQL (z blokadą, gdy tabele już istnieją, oraz próbą samoczynnego usunięcia po zakończeniu).
 - `auth_check.php` — kontrola sesji, podział ról (administrator / sędzia) oraz obsługa głównego administratora (`id = 1`).
 - Pozostałe pliki aplikacji (m.in. formularz zgłoszeniowy `index.php`, panel logowania/administracji, `gry.php`, `drabinka.php` oraz generator arkusza turniejowego) — trzymane razem w tym samym katalogu.
@@ -49,12 +49,7 @@ Wszystkie pliki znajdują się w jednym katalogu:
    $pass = 'HASŁO Z MYSQL PASSWORD';
    $db   =$user . '_turniej';
 
-   $dsn = "mysql:host={$host};dbname={$db};charset=utf8mb4";
-   $options = [
-       PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-       PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-       PDO::ATTR_EMULATE_PREPARES   => false,
-   ];
+   $link = new mysqli($host,$user,$pass,$db);
 
-   $pdo = new PDO($dsn,$user, $pass,$options);
+   $link->set_charset('utf8mb4');
    ?>
