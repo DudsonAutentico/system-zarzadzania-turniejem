@@ -1,13 +1,14 @@
 # System zarządzania turniejem
 
-Aplikacja w PHP + MySQL (PDO) do obsługi turniejów, gier, sędziów, administratorów, formularza zgłoszeniowego oraz generowania/aktualizacji arkuszy i drabinek (faza grupowa / lista 1v1 oraz faza pucharowa Top 4 / Top 8), przygotowana z myślą o wdrożeniu na hostingu **InfinityFree**. Wszystkie pliki znajdują się w jednym katalogu.
+Aplikacja w PHP + MySQL (`mysqli`) do obsługi turniejów, gier, sędziów, administratorów, formularza zgłoszeniowego oraz generowania/aktualizacji arkuszy i drabinek (faza grupowa / lista 1v1 oraz faza pucharowa Top 4 / Top 8), przygotowana z myślą o wdrożeniu na hostingu **InfinityFree**. Wszystkie pliki znajdują się w jednym katalogu.
 
 ## Zawartość katalogu
 
 Wszystkie pliki znajdują się w jednym katalogu:
-- `db.php` — połączenie z bazą danych przez PDO (`utf8mb4`).
+- `db.php` — połączenie z bazą danych przez `mysqli` (`utf8mb4`).
+- `db_przyklad.php` — przykładowy szablon konfiguracji połączenia z bazą danych.
 - `turniej.sql` — struktura tabel bazy danych (`InnoDB`, `utf8mb4`) bez poleceń `CREATE DATABASE` oraz `USE` (`administratorzy`, `gry`, `rejestracje_adminow`, `uczestnicy`).
-- `install.php` — jednorazowy skrypt importujący strukturę z pliku SQL (z blokadą, gdy tabele już istnieją, oraz próbą samoczynnego usunięcia po zakończeniu).
+- `install.php` — jednorazowy skrypt importujący strukturę z `turniej.sql` (z blokadą, gdy tabele już istnieją, oraz próbą samoczynnego usunięcia po zakończeniu).
 - `auth_check.php` — kontrola sesji, podział ról (administrator / sędzia) oraz obsługa głównego administratora (`id = 1`).
 - Pozostałe pliki aplikacji (m.in. formularz zgłoszeniowy `index.php`, panel logowania/administracji, `gry.php`, `drabinka.php` oraz generator arkusza turniejowego) — trzymane razem w tym samym katalogu.
 
@@ -39,17 +40,16 @@ Wszystkie pliki znajdują się w jednym katalogu:
    - W sekcji **List of MySQL Databases** sprawdź bazę `if0_XXXXXXXX_turniej`. Jeśli jej nie ma, kliknij **Create Database** i wpisz w pole nazwy `turniej`.
 
 2. **Konfiguracja `db.php`:**
-   - Wpisz swoje dane dostępowe do bazy w zmiennych `$host`, `$user`, `$pass` oraz `$db` i połącz się przez PDO z kodowaniem `utf8mb4`.
+   - Wpisz swoje dane dostępowe do bazy w zmiennych `$host`, `$user`, `$pass` oraz `$db` i połącz się przez `mysqli` (`$link`) z kodowaniem `utf8mb4`.
 
    Przykład:
    ```php
    <?php
    $host = 'sqlXXX.infinityfree.com';
-   $user = 'if0_XXXXXXXX';
-   $pass = 'HASŁO Z MYSQL PASSWORD';
+   $user = 'if0_XXXXXXXX';$pass = 'HASŁO Z MYSQL PASSWORD';
    $db   =$user . '_turniej';
 
-   $link = new mysqli($host,$user,$pass,$db);
+   $link = new mysqli($host,$user, $pass,$db);
 
    $link->set_charset('utf8mb4');
    ?>
