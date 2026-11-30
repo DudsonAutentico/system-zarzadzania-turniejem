@@ -12,8 +12,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/db.php';
 
-$moj_login = "DudsonAutentico";
-
 if (!isset($_SESSION['zalogowany_admin']) && isset($_GET['redirect'])) {
     $_SESSION['redirect_to'] = $_GET['redirect'];
 }
@@ -29,9 +27,21 @@ if (isset($_GET['wyloguj'])) {
     exit;
 }
 
-// 0. Obsługa zmiany statusu zapisów na grę przez administratora (tylko dla głównego admina)
+// Sprawdzamy szczegóły aktualnie zalogowanego administratora
+$akt_admin = null;
+$czy_glowny_admin = false;
+if (isset($_SESSION['zalogowany_admin'])) {
+    $stmt = $pdo->prepare("SELECT * FROM administratorzy WHERE login = ?");
+    $stmt->execute([$_SESSION['zalogowany_admin']]);
+    $akt_admin = $stmt->fetch();
+    if ($akt_admin) {
+        $czy_glowny_admin = ((int)$akt_admin['id'] === 1);
+    }
+}
+
+// 0. Obsługa zmiany statusu zapisów na grę przez administratora (tylko dla głównego admina: id = 1)
 if (isset($_SESSION['zalogowany_admin'], $_GET['zmien_status_gry'])) {
-    if ($_SESSION['zalogowany_admin'] === $moj_login) {
+    if ($czy_glowny_admin) {
         $id_gry = (int)$_GET['zmien_status_gry'];
         $stmt_status = $pdo->prepare("SELECT czy_zapisy FROM gry WHERE id = ?");
         $stmt_status->execute([$id_gry]);
@@ -73,14 +83,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['a
     } else {
         $komunikat_logowania = "Błędne dane logowania!";
     }
-}
-
-// Sprawdzamy szczegóły aktualnie zalogowanego administratora
-$akt_admin = null;
-if (isset($_SESSION['zalogowany_admin'])) {
-    $stmt = $pdo->prepare("SELECT * FROM administratorzy WHERE login = ?");
-    $stmt->execute([$_SESSION['zalogowany_admin']]);
-    $akt_admin = $stmt->fetch();
 }
 
 // 2. Obsługa obowiązkowego uzupełnienia danych przez istniejącego admina, jeśli ich brakuje
@@ -156,9 +158,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['a
     }
 }
 
-// 5. Obsługa akceptacji lub odrzucenia zgłoszenia ADMINISTRATORA (tylko dla głównego admina)
+// 5. Obsługa akceptacji lub odrzucenia zgłoszenia ADMINISTRATORA (tylko dla głównego admina: id = 1)
 if (isset($_SESSION['zalogowany_admin'], $_GET['decyzja'], $_GET['id'])) {
-    if ($_SESSION['zalogowany_admin'] === $moj_login) {
+    if ($czy_glowny_admin) {
         $id_zgloszenia = (int)$_GET['id'];
         if ($_GET['decyzja'] === 'zatwierdz') {
             $stmt = $pdo->prepare("SELECT * FROM rejestracje_adminow WHERE id = ?");
@@ -273,7 +275,7 @@ if (isset($_SESSION['zalogowany_admin'], $_GET['decyzja'], $_GET['id'])) {
             <a href="szukaj.php" class="btn" style="text-align: center; display: block; text-decoration: none;">Wyszukiwarka uczestników</a>
             <a href="demo.php" class="btn" style="text-align: center; display: block; text-decoration: none;">Podgląd formularza</a>
             <a href="test.php" class="btn btn-tester">Tester połączenia z bazą</a>
-            <?php if ($akt_admin['login'] === $moj_login): ?>
+            <?php if ($czy_glowny_admin): ?>
               <a href="lista_obecnosci.php" class="btn" style="text-align: center; display: block; text-decoration: none;">Generator listy obecności</a>
               <a href="generator_arkusza_turnieju.php" class="btn">Generator arkusza turniejowego</a>
               <a href="generator_kart_sedziego.php" class="btn" style="text-align: center; display: block; text-decoration: none;">Generator kart dla sędziego</a>
@@ -316,7 +318,7 @@ if (isset($_SESSION['zalogowany_admin'], $_GET['decyzja'], $_GET['id'])) {
                     <?php endif; ?>
                   </td>
                   <td>
-                    <?php if ($akt_admin['login'] === $moj_login): ?>
+                    <?php if ($czy_glowny_admin): ?>
                       <a href="admin.php?zmien_status_gry=<?php echo $id_g; ?>" style="color: #00bfff;">Zmień status</a>
                     <?php else: ?>
                       <span style="color: rgba(255,235,215,0.4);">Tylko główny admin</span>
@@ -329,7 +331,7 @@ if (isset($_SESSION['zalogowany_admin'], $_GET['decyzja'], $_GET['id'])) {
           </div>
         </section>
 
-        <?php if ($akt_admin['login'] === $moj_login): ?>
+        <?php if ($czy_glowny_admin): ?>
           <?php
             $zgl_adminow = $pdo->query("SELECT * FROM rejestracje_adminow WHERE czy_zatwierdzone = 0 ORDER BY id DESC")->fetchAll();
           ?>
