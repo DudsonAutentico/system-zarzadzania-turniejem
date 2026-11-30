@@ -378,7 +378,21 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       padding: 2px 6px;
       font-size: 0.76rem;
       font-weight: 800;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .group-cell.name-len-md {
+      font-size: 0.68rem;
+    }
+
+    .group-cell.name-len-lg {
+      font-size: 0.61rem;
+    }
+
+    .group-cell.name-len-xl {
+      font-size: 0.55rem;
     }
 
     .stage-divider {
@@ -602,21 +616,47 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
     .match-team {
       padding: 2px 4px;
       font-size: 0.54rem;
-      line-height: 1;
+      line-height: 1.1;
       font-weight: 800;
       text-transform: uppercase;
       text-align: left;
       white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
       color: #000000;
       background: #ffffff;
       border-right: 2px solid #000000;
-      display: block;
+      display: flex;
+      align-items: center;
     }
 
     .top8-row-4 .match-team {
       padding: 2px 3px;
       font-size: 0.44rem;
+    }
+
+    .match-team.name-len-md {
+      font-size: 0.46rem;
+    }
+
+    .match-team.name-len-lg {
+      font-size: 0.40rem;
+    }
+
+    .match-team.name-len-xl {
+      font-size: 0.35rem;
+    }
+
+    .top8-row-4 .match-team.name-len-md {
+      font-size: 0.38rem;
+    }
+
+    .top8-row-4 .match-team.name-len-lg {
+      font-size: 0.33rem;
+    }
+
+    .top8-row-4 .match-team.name-len-xl {
+      font-size: 0.29rem;
     }
 
     .match-wins {
@@ -677,6 +717,18 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         font-size: 0.72rem;
       }
 
+      .group-cell.name-len-md {
+        font-size: 0.64rem;
+      }
+
+      .group-cell.name-len-lg {
+        font-size: 0.58rem;
+      }
+
+      .group-cell.name-len-xl {
+        font-size: 0.52rem;
+      }
+
       .stage-divider {
         margin: 8px 0;
       }
@@ -702,6 +754,18 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         height: 17px;
         font-size: 0.68rem;
         padding: 1px 5px;
+      }
+
+      .sheet-card.compact-mid .group-cell.name-len-md {
+        font-size: 0.60rem;
+      }
+
+      .sheet-card.compact-mid .group-cell.name-len-lg {
+        font-size: 0.54rem;
+      }
+
+      .sheet-card.compact-mid .group-cell.name-len-xl {
+        font-size: 0.49rem;
       }
 
       .sheet-card.compact-mid .stage-divider {
@@ -732,6 +796,18 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         height: 14px;
         font-size: 0.64rem;
         padding: 1px 4px;
+      }
+
+      .sheet-card.compact-high .group-cell.name-len-md {
+        font-size: 0.56rem;
+      }
+
+      .sheet-card.compact-high .group-cell.name-len-lg {
+        font-size: 0.51rem;
+      }
+
+      .sheet-card.compact-high .group-cell.name-len-xl {
+        font-size: 0.46rem;
       }
 
       .sheet-card.compact-high .stage-divider {
@@ -952,6 +1028,32 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       let lastSignature = '';
       let isFetching = false;
 
+      function getLengthClass(text) {
+        const len = String(text || '').trim().length;
+        if (len >= 36) return 'name-len-xl';
+        if (len >= 28) return 'name-len-lg';
+        if (len >= 20) return 'name-len-md';
+        return '';
+      }
+
+      function applyNameFontSizing() {
+        if (!sheetCardEl) return;
+
+        const groupCells = sheetCardEl.querySelectorAll('.group-table tbody tr td:first-child');
+        groupCells.forEach((cell) => {
+          cell.classList.remove('name-len-md', 'name-len-lg', 'name-len-xl');
+          const cls = getLengthClass(cell.textContent);
+          if (cls) cell.classList.add(cls);
+        });
+
+        const teamSlots = sheetCardEl.querySelectorAll('.match-team');
+        teamSlots.forEach((slot) => {
+          slot.classList.remove('name-len-md', 'name-len-lg', 'name-len-xl');
+          const cls = getLengthClass(slot.textContent);
+          if (cls) slot.classList.add(cls);
+        });
+      }
+
       function applyDensityForCount(countVal) {
         if (!sheetCardEl) return;
         const n = Number(countVal) || 0;
@@ -965,7 +1067,6 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
       function updatePrintScale() {
         if (!sheetCardEl) return;
-        // Dostępna wysokość na A4 landscape (210mm ~= 793px) minus marginesy i zapas drukarki
         const maxPrintableHeightPx = 700;
         const currentHeight = sheetCardEl.scrollHeight || sheetCardEl.getBoundingClientRect().height || 0;
         if (currentHeight > maxPrintableHeightPx && currentHeight > 0) {
@@ -1172,6 +1273,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
           applyDensityForCount(data.n);
           renderUpperStage(data);
           renderBracket(data);
+          applyNameFontSizing();
         }
 
         if (updateUrl) {
@@ -1208,6 +1310,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
       const initialN = <?php echo (int)$dane['n']; ?>;
       applyDensityForCount(initialN);
+      applyNameFontSizing();
 
       lastSignature = JSON.stringify({
         gra_id: <?php echo (int)$dane['gra_id']; ?>,
@@ -1225,6 +1328,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 
       window.addEventListener('beforeprint', function () {
         applyDensityForCount(nEl ? nEl.textContent : initialN);
+        applyNameFontSizing();
         updatePrintScale();
       });
 
@@ -1235,6 +1339,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       if (printBtn) {
         printBtn.addEventListener('click', function () {
           applyDensityForCount(nEl ? nEl.textContent : initialN);
+          applyNameFontSizing();
           updatePrintScale();
           window.print();
         });
