@@ -40,14 +40,20 @@ Wszystkie pliki znajdują się w jednym katalogu:
    - W sekcji **List of MySQL Databases** sprawdź bazę `if0_XXXXXXXX_turniej`. Jeśli jej nie ma, kliknij **Create Database** i wpisz w pole nazwy `turniej`.
 
 2. **Konfiguracja `db.php`:**
+   - W sekcji `MANAGE TWOJASUBDOMENA.INFINITYFREE.ME` (np. `MANAGE TGK-IMIE-NAZWISKO.INFINITYFREE.ME`) znajdź `Files` i kliknij.
+- Pojawią się opcje `File Manager` i `FTP Details`. Kliknij `File Manager`.
+- Na stronie w nowej karcie znajdź folder ze swoją subdomeną i kliknij go.
+- Kliknij folder `htdocs`, który się tam pojawi.
+- Otwórz plik `db.php`.
    - Wpisz swoje dane dostępowe do bazy w zmiennych `$host`, `$user`, `$pass` oraz `$db` i połącz się przez `mysqli` (`$link`) z kodowaniem `utf8mb4`.
 
-   Przykład:
+   Tak powinno to wyglądać:
    ```php
    <?php
    $host = 'sqlXXX.infinityfree.com';
-   $user = 'if0_XXXXXXXX';$pass = 'HASŁO Z MYSQL PASSWORD';
-   $db   =$user . '_turniej';
+   $user = 'if0_XXXXXXXX';
+   $pass = 'HASŁO Z MYSQL PASSWORD';
+   $db = $user.'_turniej';
 
    $link = new mysqli($host,$user, $pass,$db);
 
