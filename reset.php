@@ -5,7 +5,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/db.php';
 
-$moj_login = "DudsonAutentico";
 $komunikat = "";
 $sukces = false;
 
@@ -15,34 +14,32 @@ if (empty($powrot) && isset($_SERVER['HTTP_REFERER'])) {
     if (str_contains($_SERVER['HTTP_REFERER'], 'admin.php')) {
         $powrot = 'admin';
     } else {
-        $powrot = 'sedzia';
+        $powrot = 'admin';
     }
 }
-if (empty($powrot)) {
-    $powrot = 'sedzia'; // domyślne zabezpieczenie
+if (!in_array($powrot, ['admin', 'sedzia'], true)) {
+    $powrot = 'admin';
 }
 
-$plik_powrotu = ($powrot === 'admin') ? 'admin.php' : 'sedzia.php';
+$plik_powrotu = 'admin.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['akcja'] === 'zglos_reset') {
     $login = trim($_POST['login'] ?? '');
     $telefon = trim($_POST['telefon'] ?? '');
-    $typ = $_POST['typ'] ?? 'sedzia'; // 'sedzia' lub 'admin'
+    $typ = $_POST['typ'] ?? 'admin'; // 'admin' lub 'sedzia'
 
-    if (!in_array($typ, ['sedzia', 'admin'], true)) {
-        $typ = 'sedzia';
+    if (!in_array($typ, ['admin', 'sedzia'], true)) {
+        $typ = 'admin';
     }
 
     if ($login !== '' && $telefon !== '') {
         try {
-            // Opcjonalny zapis zgłoszenia do lokalnego pliku logu, jeśli chcesz mieć podgląd na serwerze
             $wpis = sprintf(
-                "[%s] Typ: %s | Login: %s | Tel: %s | Dla: %s\n",
+                "[%s] Typ: %s | Login: %s | Tel: %s | Odbiorca: administrator (id=1)\n",
                 date('Y-m-d H:i:s'),
                 $typ,
                 $login,
-                $telefon,
-                $moj_login
+                $telefon
             );
             @file_put_contents(__DIR__ . '/zgloszenia_reset.log', $wpis, FILE_APPEND | LOCK_EX);
 
@@ -54,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['a
         $komunikat = "Wszystkie pola są wymagane!";
     }
 }
+?>
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -131,14 +129,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['a
 
       <?php if ($sukces): ?>
         <p role="status" style="color: var(--accent-green); font-weight: bold; line-height: 1.5; margin: 20px 0; font-size: 10pt;">
-          Twoja prośba została wysłana. Administrator odezwie się tak szybko, jak to możliwe.
+          Twoja prośba została wysłana. Główny administrator odezwie się tak szybko, jak to możliwe.
         </p>
         <nav aria-label="Powrót po wysłaniu prośby">
           <a href="<?php echo htmlspecialchars($plik_powrotu); ?>" class="btn" style="display: block; text-decoration: none; box-sizing: border-box; line-height: normal;">Powrót do logowania</a>
         </nav>
       <?php else: ?>
         <p style="font-size: 9pt; color: rgba(255,235,215,0.7); margin-bottom: 20px; line-height: 1.4;">
-          Podaj swój login oraz numer telefonu, aby organizator mógł zresetować Twoje hasło.
+          Podaj swój login oraz numer telefonu, aby główny administrator mógł zresetować Twoje hasło.
         </p>
 
         <?php if (!empty($komunikat)): ?>
@@ -148,8 +146,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['a
         <form action="reset.php?powrot=<?php echo htmlspecialchars($powrot); ?>" method="post">
           <input type="hidden" name="akcja" value="zglos_reset">
           <select name="typ">
-            <option value="sedzia" <?php echo ($powrot === 'sedzia') ? 'selected' : ''; ?>>Sędzia</option>
             <option value="admin" <?php echo ($powrot === 'admin') ? 'selected' : ''; ?>>Administrator</option>
+            <option value="sedzia" <?php echo ($powrot === 'sedzia') ? 'selected' : ''; ?>>Sędzia</option>
           </select>
           <input type="text" name="login" placeholder="Twój login" required>
           <input type="tel" name="telefon" placeholder="Twój numer telefonu" required>
