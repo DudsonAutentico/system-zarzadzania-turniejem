@@ -890,9 +890,15 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         <div>Format: <span id="sheet-format"><?php echo htmlspecialchars($dane['format'], ENT_QUOTES, 'UTF-8'); ?></span></div>
       </div>
 
-      <?php if (!$dane['czy_1v1']): ?>
-        <p class="sheet-qualification-note">Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny - łącznie najlepsza ósemka.</p>
-      <?php endif; ?>
+      <div id="qualification-note-container">
+        <?php if (!$dane['czy_1v1']): ?>
+          <?php if ($dane['czy_top8']): ?>
+            <p class="sheet-qualification-note">Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny - łącznie najlepsza ósemka.</p>
+          <?php else: ?>
+            <p class="sheet-qualification-note">Z każdej grupy do fazy pucharowej awansują po 2 najlepsze drużyny - łącznie najlepsza czwórka.</p>
+          <?php endif; ?>
+        <?php endif; ?>
+      </div>
 
       <div id="upper-stage-container" style="width: 100%;">
         <?php if ($dane['czy_1v1']): ?>
@@ -1044,6 +1050,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       const formatEl = document.getElementById('sheet-format');
       const upperStageEl = document.getElementById('upper-stage-container');
       const bracketEl = document.getElementById('bracket-container');
+      const qualificationNoteEl = document.getElementById('qualification-note-container');
 
       if (!selectEl) return;
 
@@ -1229,6 +1236,18 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         }
       }
 
+      function renderQualificationNote(data) {
+        if (!qualificationNoteEl) return;
+        if (Boolean(data.czy_1v1)) {
+          qualificationNoteEl.innerHTML = '';
+          return;
+        }
+        const note = Boolean(data.czy_top8)
+          ? 'Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny - łącznie najlepsza ósemka.'
+          : 'Z każdej grupy do fazy pucharowej awansują po 2 najlepsze drużyny - łącznie najlepsza czwórka.';
+        qualificationNoteEl.innerHTML = `<p class="sheet-qualification-note">${escapeHtml(note)}</p>`;
+      }
+
       function renderBracket(data) {
         const czyTop8 = Boolean(data.czy_top8);
         const pary = getKnockoutPairs(data);
@@ -1303,6 +1322,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
           formatEl.textContent = data.format;
           applyDensityForCount(data.n);
           renderUpperStage(data);
+          renderQualificationNote(data);
           renderBracket(data);
           applyNameFontSizing();
         }
