@@ -893,9 +893,9 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       <div id="qualification-note-container">
         <?php if (!$dane['czy_1v1']): ?>
           <?php if ($dane['czy_top8']): ?>
-            <p class="sheet-qualification-note">Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny - łącznie najlepsza ósemka.</p>
+            <p class="sheet-qualification-note">Układanie pojedynków w grupach: przy parzystej liczbie drużyn w każdej kolejce grają wszystkie zespoły (brak pauzy); przy nieparzystej jeden zespół ma pauzę raz w całej fazie grupowej (kolejność E-D-C-B-A), dzięki czemu wszystkie drużyny rozgrywają równą liczbę meczów. Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny - łącznie najlepsza ósemka.</p>
           <?php else: ?>
-            <p class="sheet-qualification-note">Z każdej grupy do fazy pucharowej awansują po 2 najlepsze drużyny - łącznie najlepsza czwórka.</p>
+            <p class="sheet-qualification-note">Układanie pojedynków w grupach: przy parzystej liczbie drużyn w każdej kolejce grają wszystkie zespoły (brak pauzy); przy nieparzystej jeden zespół ma pauzę raz w całej fazie grupowej (kolejność E-D-C-B-A), dzięki czemu wszystkie drużyny rozgrywają równą liczbę meczów. Z każdej grupy do fazy pucharowej awansują po 2 najlepsze drużyny - łącznie najlepsza czwórka.</p>
           <?php endif; ?>
         <?php endif; ?>
       </div>
@@ -1243,8 +1243,8 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
           return;
         }
         const note = Boolean(data.czy_top8)
-          ? 'Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny - łącznie najlepsza ósemka.'
-          : 'Z każdej grupy do fazy pucharowej awansują po 2 najlepsze drużyny - łącznie najlepsza czwórka.';
+          ? 'Układanie pojedynków w grupach: przy parzystej liczbie drużyn w każdej kolejce grają wszystkie zespoły (brak pauzy); przy nieparzystej jeden zespół ma pauzę raz w całej fazie grupowej (kolejność E-D-C-B-A), dzięki czemu wszystkie drużyny rozgrywają równą liczbę meczów. Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny - łącznie najlepsza ósemka.'
+          : 'Układanie pojedynków w grupach: przy parzystej liczbie drużyn w każdej kolejce grają wszystkie zespoły (brak pauzy); przy nieparzystej jeden zespół ma pauzę raz w całej fazie grupowej (kolejność E-D-C-B-A), dzięki czemu wszystkie drużyny rozgrywają równą liczbę meczów. Z każdej grupy do fazy pucharowej awansują po 2 najlepsze drużyny - łącznie najlepsza czwórka.';
         qualificationNoteEl.innerHTML = `<p class="sheet-qualification-note">${escapeHtml(note)}</p>`;
       }
 
