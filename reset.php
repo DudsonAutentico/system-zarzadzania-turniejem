@@ -8,36 +8,18 @@ require_once __DIR__ . '/db.php';
 $komunikat = "";
 $sukces = false;
 
-// 1. Sprawdzamy parametr GET, a jeśli go nie ma - badamy nagłówek HTTP_REFERER
-$powrot = $_GET['powrot'] ?? '';
-if (empty($powrot) && isset($_SERVER['HTTP_REFERER'])) {
-    if (str_contains($_SERVER['HTTP_REFERER'], 'admin.php')) {
-        $powrot = 'admin';
-    } else {
-        $powrot = 'admin';
-    }
-}
-if (!in_array($powrot, ['admin', 'sedzia'], true)) {
-    $powrot = 'admin';
-}
-
+$powrot = 'admin';
 $plik_powrotu = 'admin.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['akcja'] === 'zglos_reset') {
     $login = trim($_POST['login'] ?? '');
     $telefon = trim($_POST['telefon'] ?? '');
-    $typ = $_POST['typ'] ?? 'admin'; // 'admin' lub 'sedzia'
-
-    if (!in_array($typ, ['admin', 'sedzia'], true)) {
-        $typ = 'admin';
-    }
 
     if ($login !== '' && $telefon !== '') {
         try {
             $wpis = sprintf(
-                "[%s] Typ: %s | Login: %s | Tel: %s | Odbiorca: administrator (id=1)\n",
+                "[%s] Typ: admin | Login: %s | Tel: %s | Odbiorca: administrator (id=1)\n",
                 date('Y-m-d H:i:s'),
-                $typ,
                 $login,
                 $telefon
             );
@@ -117,7 +99,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['a
       transition: all 0.2s;
     }
     .btn:hover { background: var(--accent-orange); color: rgb(0, 20, 40); }
-    a { color: var(--accent-orange); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -143,19 +124,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['a
           <p role="alert" style="color: var(--accent-pink); font-weight: bold; font-size: 9pt; margin-bottom: 15px;"><?php echo htmlspecialchars($komunikat); ?></p>
         <?php endif; ?>
 
-        <form action="reset.php?powrot=<?php echo htmlspecialchars($powrot); ?>" method="post">
+        <form action="reset.php" method="post">
           <input type="hidden" name="akcja" value="zglos_reset">
-          <select name="typ">
-            <option value="admin" <?php echo ($powrot === 'admin') ? 'selected' : ''; ?>>Administrator</option>
-            <option value="sedzia" <?php echo ($powrot === 'sedzia') ? 'selected' : ''; ?>>Sędzia</option>
-          </select>
           <input type="text" name="login" placeholder="Twój login" required>
           <input type="tel" name="telefon" placeholder="Twój numer telefonu" required>
           <button type="submit" class="btn" style="margin-top: 5px;">Wyślij prośbę</button>
         </form>
 
-        <nav aria-label="Powrót do logowania" style="margin-top: 20px; font-size: 9pt;">
-          <p><a href="<?php echo htmlspecialchars($plik_powrotu); ?>" style="color: #0087ff;">Powrót do logowania</a></p>
+        <nav aria-label="Powrót do logowania" style="margin-top: 20px;">
+          <p><a href="<?php echo htmlspecialchars($plik_powrotu); ?>"><svg class="ikona-strzalki" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Powrót do logowania</a></p>
         </nav>
       <?php endif; ?>
     </section>
