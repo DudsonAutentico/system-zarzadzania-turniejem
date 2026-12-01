@@ -131,8 +131,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['akcja']) && $_POST['a
           <button type="submit" class="btn" style="margin-top: 5px;">Wyślij prośbę</button>
         </form>
 
-        <nav aria-label="Powrót do logowania" style="margin-top: 20px;">
-          <p><a href="<?php echo htmlspecialchars($plik_powrotu); ?>"><svg class="ikona-strzalki" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Powrót do logowania</a></p>
+        <nav aria-label="Powrót do logowania" style="margin-top: 20px; font-size: 9pt;">
+          <p><a href="<?php echo htmlspecialchars($plik_powrotu); ?>" class="back-link" style="color: #0087ff;"><svg class="ikona-strzalki" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Powrót do logowania</a></p>
         </nav>
       <?php endif; ?>
     </section>
