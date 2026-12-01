@@ -893,9 +893,9 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       <div id="qualification-note-container">
         <?php if (!$dane['czy_1v1']): ?>
           <?php if ($dane['czy_top8']): ?>
-            <p class="sheet-qualification-note">Układanie pojedynków w grupach: przy parzystej liczbie drużyn w każdej kolejce grają wszystkie zespoły (brak pauzy); przy nieparzystej jeden zespół ma pauzę raz w całej fazie grupowej (np. kolejność E-D-C-B-A w przypadku pięciu drużyn), dzięki czemu wszystkie drużyny rozgrywają równą liczbę meczów. Z każdej grupy do fazy pucharowej awansują po cztery najlepsze drużyny - łącznie najlepsza ósemka.</p>
+            <p class="sheet-qualification-note">Układanie pojedynków w grupach: przy parzystej liczbie drużyn w każdej kolejce grają wszystkie zespoły (brak pauzy); <br> przy nieparzystej jeden zespół ma pauzę raz w całej fazie grupowej (np. kolejność E-D-C-B-A w przypadku pięciu drużyn), dzięki czemu wszystkie drużyny rozgrywają równą liczbę meczów. <br> Z każdej grupy do fazy pucharowej awansują po cztery najlepsze drużyny - łącznie najlepsza ósemka.</p>
           <?php else: ?>
-            <p class="sheet-qualification-note">Układanie pojedynków w grupach: przy parzystej liczbie drużyn w każdej kolejce grają wszystkie zespoły (brak pauzy); przy nieparzystej jeden zespół ma pauzę raz w całej fazie grupowej (np. kolejność E-D-C-B-A w przypadku pięciu drużyn), dzięki czemu wszystkie drużyny rozgrywają równą liczbę meczów. Z każdej grupy do fazy pucharowej awansują po dwie najlepsze drużyny - łącznie najlepsza czwórka.</p>
+            <p class="sheet-qualification-note">Układanie pojedynków w grupach: przy parzystej liczbie drużyn w każdej kolejce grają wszystkie zespoły (brak pauzy); <br> przy nieparzystej jeden zespół ma pauzę raz w całej fazie grupowej (np. kolejność E-D-C-B-A w przypadku pięciu drużyn), dzięki czemu wszystkie drużyny rozgrywają równą liczbę meczów. <br> Z każdej grupy do fazy pucharowej awansują po dwie najlepsze drużyny - łącznie najlepsza czwórka.</p>
           <?php endif; ?>
         <?php endif; ?>
       </div>
