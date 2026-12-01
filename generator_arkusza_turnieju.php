@@ -723,6 +723,14 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         transform: none !important;
       }
 
+      .sheet-qualification-note {
+        display: block !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
       .group-cell {
         height: 20px;
         font-size: 0.72rem;
