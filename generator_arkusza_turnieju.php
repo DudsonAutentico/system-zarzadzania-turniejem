@@ -883,7 +883,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       </div>
 
       <?php if (!$dane['czy_1v1']): ?>
-        <p class="sheet-qualification-note">Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny — łącznie najlepsza ósemka.</p>
+        <p class="sheet-qualification-note">Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny - łącznie najlepsza ósemka.</p>
       <?php endif; ?>
 
       <div id="upper-stage-container" style="width: 100%;">
