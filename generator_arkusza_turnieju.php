@@ -315,6 +315,17 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
       margin-bottom: 10px;
     }
 
+    .sheet-qualification-note {
+      width: 100%;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #000000;
+      background: #ffffff;
+      margin-bottom: 10px;
+    }
+
     .groups-row {
       width: 100%;
       display: grid;
@@ -870,6 +881,10 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
         <div><span id="sheet-count-label"><?php echo htmlspecialchars($dane['etykieta_liczby'], ENT_QUOTES, 'UTF-8'); ?></span>: <span id="sheet-n"><?php echo $dane['n']; ?></span></div>
         <div>Format: <span id="sheet-format"><?php echo htmlspecialchars($dane['format'], ENT_QUOTES, 'UTF-8'); ?></span></div>
       </div>
+
+      <?php if (!$dane['czy_1v1']): ?>
+        <p class="sheet-qualification-note">Z każdej grupy do fazy pucharowej awansują po 4 najlepsze drużyny — łącznie najlepsza ósemka.</p>
+      <?php endif; ?>
 
       <div id="upper-stage-container" style="width: 100%;">
         <?php if ($dane['czy_1v1']): ?>
